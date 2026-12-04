@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>TCG VIRTUAL</title>
+<meta name="theme-color" content="#0a0c16"><title>TCG VIRTUAL</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230a0c16'/%3E%3Crect x='11' y='5' width='26' height='38' rx='5' fill='%23232948' stroke='%23ffcb05' stroke-width='3'/%3E%3Cpath d='M24 13l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L24 29.5l-6.5 3.4 1.3-7.2-5.3-5.1 7.3-1z' fill='%23ff3d68'/%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
@@ -16,7 +17,7 @@ body:before{background:#4b2cff;top:-25vmax;left:-20vmax}body:after{background:#f
 #v{max-width:1000px;margin:auto;padding:18px 16px 110px}
 .in{animation:up .5s cubic-bezier(.2,.8,.2,1) both}@keyframes up{from{opacity:0;transform:translateY(24px)}}
 .tabs{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:6px;border-radius:26px;background:#161a2eee;backdrop-filter:blur(16px);border:1px solid #ffffff1a;z-index:6;box-shadow:0 10px 40px #000a}
-.tabs button{background:none;border:0;color:#9aa;padding:7px 11px;border-radius:20px;cursor:pointer;font-weight:600;font-size:11px;font-family:inherit;transition:.25s}
+.tabs button{background:none;border:0;color:#9aa;padding:6px 8px;border-radius:20px;cursor:pointer;font-weight:600;font-size:11px;font-family:inherit;transition:.25s}
 .tabs button span{display:block;font-size:19px}.tabs button.on{background:#ffcb05;color:#111;transform:translateY(-3px)}
 .btn{background:#2a3050;color:#fff;border:0;padding:11px 18px;border-radius:12px;cursor:pointer;font-weight:700;font-family:inherit;font-size:15px;transition:.2s}
 .btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.96)}.btn.go{background:linear-gradient(90deg,#ffcb05,#ff9d2e);color:#111}.btn:disabled{opacity:.4;pointer-events:none}
@@ -45,7 +46,7 @@ input,select{background:#1b2040;color:#fff;border:1px solid #ffffff22;border-rad
 .xm{position:relative;overflow:hidden;border-radius:20px;padding:22px;background:linear-gradient(135deg,#b3122b,#0f6b3a);border:2px solid #ffd76a;text-align:center;box-shadow:0 0 40px #ffd76a44}
 .xm:before{content:'';position:absolute;inset:-100% 0 0;background-image:radial-gradient(#fff 1.5px,transparent 2px),radial-gradient(#fff 1px,transparent 1.5px);background-size:60px 60px,37px 37px;opacity:.6;animation:snow 8s linear infinite}@keyframes snow{to{transform:translateY(100%)}}
 .xm>*{position:relative}.xm .btn{margin:6px}
-#ov{position:fixed;inset:0;z-index:20;background:radial-gradient(#1a1f3dee,#05060cf8);display:none;flex-direction:column;align-items:center;justify-content:center;overflow:auto;padding:20px;text-align:center}
+#ov{position:fixed;inset:0;z-index:20;background:radial-gradient(#1a1f3dee,#05060cf8);display:none;flex-direction:column;align-items:center;justify-content:safe center;overflow:auto;padding:20px;text-align:center}
 #ov.on{display:flex;animation:fade .3s}@keyframes fade{from{opacity:0}}
 .stage{position:relative;width:min(240px,62vw);aspect-ratio:5/7;perspective:1000px;margin-bottom:36px}
 .fl{position:absolute;inset:0;touch-action:none;cursor:grab;transform:translateY(calc(var(--k)*9px)) scale(calc(1 - var(--k)*.045));transform-origin:top;transition:transform .4s,translate .45s,rotate .45s,opacity .45s}
@@ -72,10 +73,10 @@ input,select{background:#1b2040;color:#fff;border:1px solid #ffffff22;border-rad
 .pf{width:96px;height:96px;border-radius:50%;background-size:cover;background-position:center;margin:auto;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;cursor:pointer;border:3px solid #ffcb05;transition:.3s}.pf:hover{transform:scale(1.08) rotate(4deg)}
 .chat{background:#ffffff0a;border-radius:16px;padding:12px;margin-top:10px}#cl{max-height:160px;overflow:auto;font-size:13px}
 #toast{position:fixed;top:70px;left:50%;transform:translate(-50%,-30px);opacity:0;background:#ffcb05;color:#111;padding:10px 20px;border-radius:30px;font-weight:700;z-index:40;transition:.35s;pointer-events:none;max-width:90vw;text-align:center}#toast.on{transform:translate(-50%,0);opacity:1}
-</style></head><body>
+.logo{display:flex;align-items:center;gap:8px}.o4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.o4 .btn{padding:12px 6px;font-size:13px}.qb{height:8px;background:#ffffff14;border-radius:9px;overflow:hidden;margin-top:6px;min-width:140px}.qb i{display:block;height:100%;background:linear-gradient(90deg,#3ddc84,#ffcb05);transition:width .6s}.bk2{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}</style></head><body>
 <div class="top" hidden><div class="logo">TCG VIRTUAL</div><div style="display:flex;align-items:center;gap:10px"><span id="tav"></span><div class="pill">💰 <span id="cr">0</span></div></div></div>
 <main id="v"></main>
-<div class="tabs" hidden><button data-t="shop"><span>🎴</span>Packs</button><button data-t="col"><span>📚</span>Cards</button><button data-t="mkt"><span>🌍</span>Market</button><button data-t="grade"><span>🏅</span>SPA</button><button data-t="me"><span>👤</span>Me</button></div>
+<div class="tabs" hidden><button data-t="shop"><span>🎴</span>Packs</button><button data-t="col"><span>📚</span>Cards</button><button data-t="mkt"><span>🌍</span>Market</button><button data-t="grade"><span>🏅</span>SPA</button><button data-t="quests"><span>📜</span>Quests</button><button data-t="me"><span>👤</span>Me</button></div>
 <div id="ov"></div><div id="sh"></div><div id="toast"></div>
 <script>
 const $=s=>document.querySelector(s),v=$('#v');
@@ -86,7 +87,8 @@ const CARDS=RAW.split(',').map(s=>{const[t,id,n]=s.split(':');return{t,id,n}}),B
 const PK={booster:{n:'Booster',c:5,g:'#ffcb05,#ff3d68 55%,#6a2cff',s:[{E:1},{C:1},{C:1},{U:92,R:8},{R:94,L:5.5,M:.5}],o:'1 Energy · 2 Common · 1 Uncommon · 1 Rare+<br>Rare slot: 94% R · 5.5% L · 0.5% M'},
 premium:{n:'Premium',c:25,g:'#6ea8ff,#7b5cff 55%,#2a1a6e',s:[{C:1},{U:1},{U:1},{R:1},{R:80,L:17,M:3}],o:'Guaranteed Rare+<br>Rare slot: 80% R · 17% L · 3% M'},
 elite:{n:'Elite',c:80,g:'#333,#ffcb05 130%',s:[{U:1},{R:1},{R:1},{R:70,L:26,M:4},{L:80,M:20}],o:'Guaranteed Legendary+<br>Last slot: 80% L · 20% M'}};
-const BU={starter:{n:'Starter Bundle',c:40,g:{booster:10}},collector:{n:'Collector Bundle',c:110,g:{booster:10,premium:4}},champion:{n:'Champion Bundle',c:300,g:{premium:4,elite:3}}};
+const BU={budget:{n:'Budget Bundle',c:20,g:{booster:5}},starter:{n:'Starter Bundle',c:40,g:{booster:10}},trainer:{n:'Trainer Bundle',c:60,g:{booster:5,premium:2}},collector:{n:'Collector Bundle',c:110,g:{booster:10,premium:4}},elite:{n:'Elite Trainer Bundle',c:250,g:{premium:6,elite:2}},champion:{n:'Champion Bundle',c:300,g:{premium:4,elite:3}},vault:{n:'Legend Vault',c:650,g:{elite:10}}};
+const logo=(z,id)=>`<svg viewBox="0 0 48 48" width="${z}" height="${z}"><defs><linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcb05"/><stop offset="1" stop-color="#ff3d68"/></linearGradient></defs><rect x="9" y="4" width="30" height="40" rx="5" fill="#1b2040" stroke="url(#g${id})" stroke-width="3" transform="rotate(-10 24 24)"/><rect x="9" y="4" width="30" height="40" rx="5" fill="#232948" stroke="url(#g${id})" stroke-width="3" transform="rotate(8 24 24)"/><path d="M24 14l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L24 30.5l-6.5 3.4 1.3-7.2-5.3-5.1 7.3-1z" fill="url(#g${id})"/></svg>`;
 const XP=150,WH=[['base1-2',18],['base1-15',18],['base1-16',18],['base1-10',14],['elite',14],['neo1-9',7],['base3-8',6],['base1-4',5]];
 const GC={E:5,C:5,U:8,R:15,L:40,M:100},GN={10:'GEM MINT',9:'MINT',8:'NM-MT',7:'NEAR MINT',6:'EX-MT',5:'EXCELLENT',4:'VG-EX'},gm=g=>g>=10?2:g==9?1.8:g==8?1.5:g==7?1.2:1;
 const own=(s,t)=>CARDS.some(c=>c.t==t&&s.cards[c.id]>0),uq=s=>CARDS.filter(c=>s.cards[c.id]>0).length;
@@ -104,14 +106,14 @@ el.onpointermove=e=>{if(y0==null)return;dy=Math.min(0,e.clientY-y0);el.style.tra
 el.onpointerup=e=>{if(y0==null)return;const tap=Math.abs(e.clientY-y0)<8;y0=null;el.style.transition='';el.style.translate='';if(dy<-70||tap)fn()};el.onpointercancel=()=>{y0=null;el.style.translate=''}}
 /* ---------- accounts ---------- */
 function auth(mode='in'){$('.top').hidden=$('.tabs').hidden=true;
-v.innerHTML=`<div class="auth in"><div class="logo" style="font-size:34px">TCG VIRTUAL</div><p style="color:#9aa">Collect. Open. Trade.</p><div class="chips" style="justify-content:center"><button class="chip ${mode=='in'?'on':''}" data-m="in">Log in</button><button class="chip ${mode=='up'?'on':''}" data-m="up">Sign up</button></div><input id="u" placeholder="Username" maxlength="16" autocomplete="username"><input id="p" type="password" placeholder="Password">${mode=='up'?'<input id="p2" type="password" placeholder="Confirm password">':''}<div id="er"></div><button class="btn go" id="go">${mode=='in'?'Log in':'Create account · get 500 credits'}</button><small style="color:#789;display:block;margin-top:12px">Accounts and progress are saved on this device only.</small></div>`;
+v.innerHTML=`<div class="auth in"><div style="animation:float 3s ease-in-out infinite;display:inline-block">${logo(76,"b")}</div><div class="logo" style="font-size:34px;justify-content:center">TCG VIRTUAL</div><p style="color:#9aa">Collect. Open. Trade.</p><div class="chips" style="justify-content:center"><button class="chip ${mode=='in'?'on':''}" data-m="in">Log in</button><button class="chip ${mode=='up'?'on':''}" data-m="up">Sign up</button></div><input id="u" placeholder="Username" maxlength="16" autocomplete="username"><input id="p" type="password" placeholder="Password">${mode=='up'?'<input id="p2" type="password" placeholder="Confirm password">':''}<div id="er"></div><button class="btn go" id="go">${mode=='in'?'Log in':'Create account · get 500 credits'}</button><small style="color:#789;display:block;margin-top:12px">Accounts and progress are saved on this device only.</small></div>`;
 v.querySelectorAll('.chip').forEach(b=>b.onclick=()=>auth(b.dataset.m));
 $('#go').onclick=async()=>{const n=$('#u').value.trim(),p=$('#p').value,k=n.toLowerCase(),er=m=>$('#er').textContent=m;
 if(!/^\w{3,16}$/.test(n))return er('Username: 3-16 letters or numbers');if(p.length<4)return er('Password needs 4+ characters');const h=await hash(k,p);
 if(mode=='up'){if(USERS[k])return er('Username already taken');if(p!==$('#p2').value)return er('Passwords do not match');USERS[k]={h,s:{name:n,cr:500}};localStorage.tcgvu=JSON.stringify(USERS)}
 else if(!USERS[k]||USERS[k].h!==h)return er('Wrong username or password');
 localStorage.tcgvs=k;start(k)}}
-function start(k){S=USERS[k].s;Object.entries({cards:{},gr:[],inv:{},spins:0,daily:0,streak:0,packs:0,sold:0,graded:0,cl:[],ach:[]}).forEach(([a,b])=>{if(S[a]==null)S[a]=b});
+function start(k){S=USERS[k].s;Object.entries({cards:{},gr:[],inv:{},spins:0,daily:0,free:0,streak:0,packs:0,sold:0,graded:0,cl:[],ach:[]}).forEach(([a,b])=>{if(S[a]==null)S[a]=b});
 if(S.ls){S.ls.forEach(l=>S.cards[l.id]=(S.cards[l.id]||0)+1);delete S.ls}
 if(S.av)MK.A[S.name]=S.av;shown=0;$('.top').hidden=$('.tabs').hidden=false;save();go('shop');p2p();claim()}
 function logout(){localStorage.removeItem('tcgvs');try{peer.destroy()}catch(e){}online=false;S=null;auth()}
@@ -120,7 +122,7 @@ function cardEl(c,o={}){const d=document.createElement('div');d.className='card 
 d.innerHTML=`${o.n>1?`<span class="cnt">x${o.n}</span>`:''}${o.g?`<span class="gb">SPA ${o.g}</span>`:''}<div class="im"><img loading="lazy" src="https://images.pokemontcg.io/${c.id.replace('-','/')}.png" alt="${c.n}" onerror="this.outerHTML='${c.n}'"></div><div class="nm">${o.lock?'???':c.n}</div><div class="tg">${o.lock?'Undiscovered':T[c.t].n}</div>${o.x||''}`;return d}
 const pick=t=>{const a=CARDS.filter(c=>c.t===t);return a[Math.random()*a.length|0]};
 function wp(sl){let r=Math.random()*Object.values(sl).reduce((a,b)=>a+b,0);for(const k in sl){if((r-=sl[k])<0)return k}return Object.keys(sl)[0]}
-function openType(k){const P=PK[k];if(S.inv[k]>0)S.inv[k]--;else if(S.cr>=P.c)S.cr-=P.c;else return toast('Not enough credits!');S.packs++;const p=P.s.map(sl=>pick(wp(sl)));p.forEach(c=>S.cards[c.id]=(S.cards[c.id]||0)+1);save();stack(p,k)}
+function openType(k){const P=PK[k];if(S.inv[k]>0)S.inv[k]--;else if(S.cr>=P.c)S.cr-=P.c;else return toast('Not enough credits!');S.packs++;qp('open');const p=P.s.map(sl=>pick(wp(sl)));p.forEach(c=>S.cards[c.id]=(S.cards[c.id]||0)+1);save();stack(p,k)}
 function fx(t,e){const col=T[t].c,n={E:0,C:0,U:6,R:16,L:30,M:50}[t],r=e.getBoundingClientRect();
 for(let k=0;k<n;k++){const s=document.createElement('i');s.className='pt';s.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;background:${col};--x:${(Math.random()-.5)*520}px;--y:${(Math.random()-.5)*640}px`;document.body.append(s);setTimeout(()=>s.remove(),1100)}
 if('LM'.includes(t)){const f=document.createElement('div');f.className='flash';f.style.setProperty('--fc',col);$('#ov').append(f);setTimeout(()=>f.remove(),1000)}
@@ -136,17 +138,27 @@ const big=s.querySelector('.big');big.append(cardEl(c,{g:o.g}));big.onpointermov
 s.querySelector('.bd').onclick=closeSh;o.body($('#sb'))}
 const closeSh=()=>$('#sh').className='';
 /* ---------- views ---------- */
-function go(t){tab=t;rf=dc=null;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));v.classList.remove('in');void v.offsetWidth;v.classList.add('in');({shop,col,mkt,grade,me})[t]()}
+function go(t){tab=t;rf=dc=null;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));v.classList.remove('in');void v.offsetWidth;v.classList.add('in');({shop,col,mkt,grade,quests,me})[t]()}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
 const xOpen=()=>{const d=new Date();return location.search.includes('preview')||(d.getMonth()==11&&d.getDate()==20)};
 const xDays=()=>{const n=new Date(),t=new Date(n.getFullYear(),11,20);if(n>new Date(n.getFullYear(),11,21))t.setFullYear(n.getFullYear()+1);return Math.ceil((t-n)/864e5)};
-function shop(){v.innerHTML=`<h2 style="margin:0">Packs</h2><div class="hint">Swipe a pack up to rip it open ↑</div><div class="packs" id="pk"></div><div id="sl"></div><h2>Bundles</h2><div id="bu"></div><h2>🎄 Limited Event</h2><div id="xm"></div>`;
+function shop(){const fr=Date.now()-S.free,ready=fr>=144e5,tot=Object.values(S.inv).reduce((a,b)=>a+b,0);
+v.innerHTML=`<div class="box" style="border-color:#3ddc84"><div><b>🎁 Free Booster</b><br><small style="color:#9aa">One free pack every 4 hours</small></div><button class="btn go" id="fp" ${ready?'':'disabled'}>${ready?'Claim & open':'Ready in '+Math.ceil((144e5-fr)/6e4)+' min'}</button></div><h2 style="margin:0">Packs</h2><div class="hint">Swipe a pack up to rip it open ↑</div><div class="packs" id="pk"></div><div id="sl"></div><h2>📦 Bundles <small style="color:#9aa;font-size:13px">multiple sealed packs, cheaper than buying one by one</small></h2><div id="bu"></div><h2>🎄 Limited Event</h2><div id="xm"></div>`;
+$('#fp').onclick=freePack;
 for(const k in PK){const P=PK[k],d=document.createElement('div');d.className='pt2';d.innerHTML=`<div class="pack" style="background:linear-gradient(145deg,${P.g})"><div>${P.n.toUpperCase()}</div><small>TCG VIRTUAL</small></div><div class="pill">${P.c} 💰</div><div class="odds">${P.o}</div>`;
-const pk=d.firstChild;swipe(pk,()=>{if(!S.inv[k]&&S.cr<P.c)return toast('Not enough credits!');pk.classList.add('tear');setTimeout(()=>{pk.classList.remove('tear');openType(k)},450)});$('#pk').append(d)}
-const sk=Object.keys(S.inv).filter(k=>S.inv[k]>0);$('#sl').innerHTML=sk.length?'<h3>Sealed packs</h3><div class="chips" id="sc"></div>':'';sk.forEach(k=>{const b=document.createElement('button');b.className='chip on';b.textContent=`Open ${PK[k].n} (${S.inv[k]})`;b.onclick=()=>openType(k);$('#sc').append(b)});
-for(const k in BU){const B=BU[k],d=document.createElement('div');d.className='box';d.innerHTML=`<div><b>${B.n}</b><br><small style="color:#9aa">${Object.entries(B.g).map(([a,n])=>n+'× '+PK[a].n).join(' + ')} · sealed, open anytime</small></div><button class="btn go">${B.c} 💰</button>`;
-d.querySelector('button').onclick=()=>{if(S.cr<B.c)return toast('Not enough credits!');S.cr-=B.c;for(const a in B.g)S.inv[a]=(S.inv[a]||0)+B.g[a];save();toast(B.n+' added to sealed packs!');shop()};$('#bu').append(d)}
+const pk=d.firstChild;swipe(pk,()=>{if(!S.inv[k]&&S.cr<P.c)return toast('Not enough credits! Try the Quests tab.');pk.classList.add('tear');setTimeout(()=>{pk.classList.remove('tear');openType(k)},450)});$('#pk').append(d)}
+const sk=Object.keys(S.inv).filter(k=>S.inv[k]>0);$('#sl').innerHTML=sk.length?'<h3>Sealed packs</h3><div class="chips" id="sc"></div>':'';
+if(sk.length){const a=document.createElement('button');a.className='chip on';a.textContent='Open ALL ('+tot+')';a.onclick=openAll;$('#sc').append(a)}
+sk.forEach(k=>{const b=document.createElement('button');b.className='chip';b.textContent=`Open ${PK[k].n} (${S.inv[k]})`;b.onclick=()=>openType(k);$('#sc').append(b)});
+for(const k in BU){const B=BU[k],d=document.createElement('div'),n=Object.values(B.g).reduce((a,b)=>a+b,0),w=Object.entries(B.g).reduce((a,[x,c])=>a+PK[x].c*c,0);d.className='box';
+d.innerHTML=`<div><b>${B.n}</b> <small style="color:#9aa">${n} packs · worth ${w}💰 · save ${w-B.c}💰</small><div class="bk2">${Object.entries(B.g).map(([a,c])=>`<span class="pill" style="border-color:${PK[a].g.split(',')[0]}">${c}× ${PK[a].n}</span>`).join('')}</div></div><div class="row" style="margin:0"><button class="btn" data-o="0">Buy ${B.c}💰</button><button class="btn go" data-o="1">Buy &amp; open</button></div>`;
+d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(S.cr<B.c)return toast('Not enough credits!');S.cr-=B.c;for(const a in B.g)S.inv[a]=(S.inv[a]||0)+B.g[a];save();if(b.dataset.o=='1')openAll();else{toast(n+' sealed packs added!');shop()}});$('#bu').append(d)}
 rf=xbox;xbox()}
+function freePack(){if(Date.now()-S.free<144e5)return toast('Not ready yet');S.free=Date.now();S.inv.booster=(S.inv.booster||0)+1;qp('free');openType('booster')}
+function openAll(){const ks=Object.keys(S.inv).filter(k=>S.inv[k]>0);if(!ks.length)return;let all=[],n=0;ks.forEach(k=>{for(let i=0;i<S.inv[k];i++){PK[k].s.forEach(sl=>all.push(pick(wp(sl))));n++}S.inv[k]=0});all.forEach(c=>S.cards[c.id]=(S.cards[c.id]||0)+1);S.packs+=n;qp('open',n);save();bigSum(all,n)}
+function bigSum(all,n){const ov=$('#ov');ov.className='on';const g={};all.forEach(c=>g[c.id]=(g[c.id]||0)+1);const ids=Object.keys(g).sort((a,b)=>ORD.indexOf(BY[a].t)-ORD.indexOf(BY[b].t)),best=BY[ids[0]],tot=all.reduce((a,c)=>a+T[c.t].v,0);
+ov.innerHTML=`<div class="sum in"><h2 id="bh">Opened ${n} packs!</h2><p>${all.length} cards · market value <b style="color:#ffcb05">${tot}💰</b><br>Best pull: <b style="color:${T[best.t].c}">${best.n} (${T[best.t].n})</b></p><div class="grid" id="sg"></div><div class="row"><button class="btn go" id="dn">Done</button></div></div>`;
+ids.forEach((id,i)=>$('#sg').append(cardEl(BY[id],{n:g[id],i})));$('#dn').onclick=()=>{ov.className='';go(tab)};setTimeout(()=>fx(best.t,$('#bh')),300)}
 function xbox(){const e=$('#xm');if(!e)return;const n=MK.xm.length,got=MK.xm.includes(S.name),op=xOpen();
 e.innerHTML=`<div class="xm"><h2 style="margin:0">🎄 Christmas Bundle</h2><p>3 spins on the Christmas Wheel (Mythic &amp; Legendary prizes!) + 5 Booster Packs<br><b>${XP} 💰</b> · Only 100 trainers · Dec 20 only</p><div class="pill">${n}/100 claimed worldwide (live via P2P)</div><br>${got?'<b>You claimed it! 🎁</b><br>':`<button class="btn go" id="xb" ${op&&n<100&&online?'':'disabled'}>${n>=100?'Sold out':op?(online?'Claim now':'Connecting…'):'Opens in '+xDays()+' day(s)'}</button>`}${S.spins>0?`<button class="btn" id="xs">🎡 Spin wheel (${S.spins})</button>`:''}</div>`;
 if($('#xb'))$('#xb').onclick=()=>{if(S.cr<XP)return toast('Not enough credits!');toHub({t:'xbuy',by:S.name})};if($('#xs'))$('#xs').onclick=wheel}
@@ -158,21 +170,24 @@ $('#sn').onclick=()=>{if(S.spins<1)return toast('No spins left');S.spins--;$('#s
 const mid=(cum+WH[i][1]/2)*3.6;wrot=wrot-(wrot%360)+360*7-mid;cv.style.transition='transform 5s cubic-bezier(.12,.7,.1,1)';cv.style.transform=`rotate(${wrot}deg)`;
 setTimeout(()=>{const id=WH[i][0],c=BY[id];if(c){S.cards[id]=(S.cards[id]||0)+1;fx(c.t,cv);toast('🎉 You won '+c.n+'!')}else{S.inv.elite=(S.inv.elite||0)+1;toast('🎁 You won an Elite Pack!')}save();$('#dn').disabled=false;$('#sn').disabled=S.spins<1;$('#dn').textContent='Close'},5200)}}
 let cf='',cq='';
-function col(){const have=uq(S),pc=Math.round(have/CARDS.length*100);
-v.innerHTML=`<h2 style="margin:0">Collection</h2><div class="pb"><i style="width:0"></i></div><small style="color:#9aa">${have}/${CARDS.length} discovered (${pc}%)</small><input id="s" placeholder="Search your cards…" value="${cq}"><div class="chips" id="ch"></div><div class="grid" id="g"></div>`;setTimeout(()=>{const i=v.querySelector('.pb i');i&&(i.style.width=pc+'%')},50);
-const ch=$('#ch');['',...ORD].forEach(k=>{const b=document.createElement('button');b.className='chip'+(k==cf?' on':'');b.textContent=k?T[k].n:'All';b.onclick=()=>{cf=k;[...ch.children].forEach(x=>x.classList.toggle('on',x==b));draw()};ch.append(b)});
-const draw=()=>{const g=$('#g');g.innerHTML='';let i=0;CARDS.filter(c=>(!cf||c.t==cf)&&(!S.cards[c.id]||c.n.toLowerCase().includes(cq))).sort((a,b)=>(!S.cards[a.id]-!S.cards[b.id])||ORD.indexOf(a.t)-ORD.indexOf(b.t)).forEach(c=>{const n=S.cards[c.id]||0,e=cardEl(c,{n,lock:!n,i:i++});e.onclick=()=>n?ownSheet(c,n):toast('Open packs to discover this card!');g.append(e)})};
+function slabSheet(s){const c=BY[s.id],pr=Math.round(ref(c)*gm(s.g));sheet(c,{g:s.g,body:b=>{b.innerHTML=`<p>${GN[s.g]||'GOOD'} · suggested <b>${pr}💰</b></p>`;listForm(b,c,pr,s.g,s.gid)}})}
+function col(){const have=uq(S),pc=Math.round(have/CARDS.length*100),dup=CARDS.filter(c=>'ECUR'.includes(c.t)&&S.cards[c.id]>1),dv=dup.reduce((a,c)=>a+(S.cards[c.id]-1)*qsv(c),0);
+v.innerHTML=`<h2 style="margin:0">Collection</h2><div class="pb"><i style="width:0"></i></div><small style="color:#9aa">${have}/${CARDS.length} discovered (${pc}%) · ${S.gr.length} SPA slabs</small><input id="s" placeholder="Search your cards…" value="${cq}"><div class="chips" id="ch"></div><button class="btn" id="sd" style="width:100%" ${dv?'':'disabled'}>Sell all duplicates (keeps 1 each, not Legendary/Mythic) · +${dv}💰</button><div class="grid" id="g" style="margin-top:14px"></div>`;setTimeout(()=>{const i=v.querySelector('.pb i');i&&(i.style.width=pc+'%')},50);
+$('#sd').onclick=()=>{let n=0;dup.forEach(c=>{n+=S.cards[c.id]-1;S.cards[c.id]=1});S.cr+=dv;qp('sell',n);save();toast('Sold '+n+' duplicates for '+dv+'💰');col()};
+const ch=$('#ch');['',...ORD,'G'].forEach(k=>{const b=document.createElement('button');b.className='chip'+(k==cf?' on':'');b.textContent=k=='G'?'🏅 SPA':k?T[k].n:'All';b.onclick=()=>{cf=k;[...ch.children].forEach(x=>x.classList.toggle('on',x==b));draw()};ch.append(b)});
+const draw=()=>{const g=$('#g');g.innerHTML='';let i=0;S.gr.filter(s=>{const c=BY[s.id];return(!cf||cf=='G'||c.t==cf)&&c.n.toLowerCase().includes(cq)}).forEach(s=>{const e=cardEl(BY[s.id],{g:s.g,i:i++,x:'<div class="pr">SPA slab</div>'});e.onclick=()=>slabSheet(s);g.append(e)});
+if(cf!='G')CARDS.filter(c=>(!cf||c.t==cf)&&(!S.cards[c.id]||c.n.toLowerCase().includes(cq))).sort((a,b)=>(!S.cards[a.id]-!S.cards[b.id])||ORD.indexOf(a.t)-ORD.indexOf(b.t)).forEach(c=>{const n=S.cards[c.id]||0,e=cardEl(c,{n,lock:!n,i:i++});e.onclick=()=>n?ownSheet(c,n):toast('Open packs to discover this card!');g.append(e)})};
 $('#s').oninput=e=>{cq=e.target.value.toLowerCase();draw()};draw()}
 const ref=c=>{const a=Object.values(MK.L).filter(l=>l.id==c.id&&!l.g&&!l.want).map(l=>l.price);return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):T[c.t].v};
 function listForm(b,c,price,g,gid){b.insertAdjacentHTML('beforeend',`<div class="row"><input id="pr" type="number" min="1" value="${price}"><button class="btn go" id="ls">List on market</button></div><select id="wm"><option value="">Sell for credits</option>${CARDS.map(k=>`<option value="${k.id}">…or swap for ${k.n}</option>`).join('')}</select>`);
 $('#ls').onclick=()=>{const p=parseInt($('#pr').value),w=$('#wm').value;if(!online)return toast('Market connecting… try again in a moment');if(!p||p<1)return toast('Enter a valid price');if(w&&g)return toast('Slabs sell for credits only');
-if(g)S.gr=S.gr.filter(x=>x.gid!=gid);else S.cards[c.id]--;const l={lid:S.name+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),id:c.id,price:w?T[w].v:p,want:w||null,g:g||0,gid:gid||0,seller:S.name,t:Date.now()};save();toHub({t:'add',l});closeSh();toast('Listed!');go(tab)}}
+if(g)S.gr=S.gr.filter(x=>x.gid!=gid);else S.cards[c.id]--;const l={lid:S.name+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),id:c.id,price:w?T[w].v:p,want:w||null,g:g||0,gid:gid||0,seller:S.name,t:Date.now()};qp('list');save();toHub({t:'add',l});closeSh();toast('Listed!');go(tab)}}
 function ownSheet(c,n){sheet(c,{n,body:b=>{b.innerHTML=`<div class="row"><button class="btn" id="qs">Quick sell · ${qsv(c)}💰</button></div><small style="color:#9aa">Market average right now: ${ref(c)}💰</small>`;
-$('#qs').onclick=()=>{S.cards[c.id]--;S.cr+=qsv(c);save();closeSh();toast('Sold for '+qsv(c)+'💰');go(tab)};listForm(b,c,ref(c))}})}
-function mkt(){let q='',f='',so='n';v.innerHTML=`<h2 style="margin:0">Global Market <span class="pill" id="ms"></span></h2><input id="s" placeholder="Search card or seller…"><div class="chips" id="ch"></div><select id="so"><option value="n">Newest</option><option value="l">Price: low to high</option><option value="h">Price: high to low</option></select><div class="grid" id="mg"></div><h3>My listings</h3><div class="grid" id="my"></div><div class="chat"><b>💬 Lobby chat</b><div id="cl"></div><input id="ci" placeholder="Say something… (Enter)" maxlength="140"></div>`;
+$('#qs').onclick=()=>{S.cards[c.id]--;S.cr+=qsv(c);qp('sell');save();closeSh();toast('Sold for '+qsv(c)+'💰');go(tab)};listForm(b,c,ref(c))}})}
+function mkt(){let q='',f='',so='n';qp('market');v.innerHTML=`<h2 style="margin:0">Global Market <span class="pill" id="ms"></span></h2><input id="s" placeholder="Search card or seller…"><div class="chips" id="ch"></div><select id="so"><option value="n">Newest</option><option value="l">Price: low to high</option><option value="h">Price: high to low</option></select><div class="grid" id="mg"></div><h3>My listings</h3><div class="grid" id="my"></div><div class="chat"><b>💬 Lobby chat</b><div id="cl"></div><input id="ci" placeholder="Say something… (Enter)" maxlength="140"></div>`;
 const ch=$('#ch');[['','All'],['M','Mythic'],['L','Legendary'],['R','Rare'],['U','Uncommon'],['C','Common'],['E','Energy'],['G','🏅 Graded'],['S','🔁 Swaps']].forEach(([k,n])=>{const b=document.createElement('button');b.className='chip'+(k==f?' on':'');b.textContent=n;b.onclick=()=>{f=k;[...ch.children].forEach(x=>x.classList.toggle('on',x==b));rf()};ch.append(b)});
 $('#s').oninput=e=>{q=e.target.value.toLowerCase();rf()};$('#so').onchange=e=>{so=e.target.value;rf()};
-$('#ci').onkeydown=e=>{if(e.key=='Enter'&&e.target.value.trim()){toHub({t:'chat',n:S.name,m:e.target.value.trim()});e.target.value=''}};
+$('#ci').onkeydown=e=>{if(e.key=='Enter'&&e.target.value.trim()){qp('chat');toHub({t:'chat',n:S.name,m:e.target.value.trim()});e.target.value=''}};
 dc=()=>{const c=$('#cl');if(!c)return;c.innerHTML=chat.map(m=>`<div>${avH(m.n)}<b>${esc(m.n)}</b> ${esc(m.m)}</div>`).join('')||'<small style="color:#9aa">No messages yet.</small>';c.scrollTop=1e9};
 rf=()=>{if(!$('#mg'))return;$('#ms').textContent=online?(isHub?'● Live · '+peersN+' online':'● Live · '+peersN+' online'):'○ Connecting…';const g=$('#mg');g.innerHTML='';let i=0;
 Object.values(MK.L).filter(l=>{const c=BY[l.id];return c&&(f=='G'?l.g:f=='S'?l.want:!f||c.t==f)&&(c.n.toLowerCase().includes(q)||l.seller.toLowerCase().includes(q))}).sort((a,b)=>so=='l'?a.price-b.price:so=='h'?b.price-a.price:b.t-a.t).forEach(l=>{const c=BY[l.id],mine=l.seller==S.name,e=cardEl(c,{g:l.g,i:i++,x:`<div class="pr">${avH(l.seller)}${esc(l.seller)}</div><div class="pr">${l.want?'🔁 '+BY[l.want].n:l.price+'💰'}</div>`});
@@ -193,6 +208,21 @@ $('#pfb').onclick=()=>$('#pf').click();
 $('#pf').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=72;const x=c.getContext('2d'),s=Math.min(im.width,im.height);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,72,72);S.av=c.toDataURL('image/jpeg',.7);MK.A[S.name]=S.av;msave();save();toHub({t:'prof',n:S.name,av:S.av});toast('Profile picture updated!');me()};im.src=URL.createObjectURL(f)};
 $('#dl').onclick=()=>{S.streak=(Date.now()-S.daily<1728e5&&S.daily)?S.streak+1:1;const b=15+5*Math.min(S.streak,6);S.daily=Date.now();S.cr+=b;save();toast('+'+b+' credits! Streak '+S.streak);me()};$('#lo').onclick=logout;
 ACH.forEach(([nm,d,ok,r],i)=>{const done=S.ach.includes(i),can=!done&&ok(S),e=document.createElement('div');e.className='box';e.innerHTML=`<div><b>${done?'✅ ':''}${nm}</b><br><small style="color:#9aa">${d} · +${r}💰</small></div>${done?'':`<button class="btn ${can?'go':''}" ${can?'':'disabled'}>Claim</button>`}`;if(can)e.querySelector('button').onclick=()=>{S.ach.push(i);S.cr+=r;save();toast('Achievement! +'+r+'💰');me()};$('#ac').append(e)})}
+/* ---------- quests & mini-game ---------- */
+const QD=[['open','Open 2 packs',2,4],['sell','Quick-sell 3 cards',3,3],['market','Visit the Global Market',1,2],['chat','Send a lobby chat message',1,3],['list','List a card on the market',1,4],['trivia','Win 3 rounds of Who\'s That Pokémon',3,6],['free','Claim your free Booster',1,2]];
+const dq=()=>{const d=new Date().toLocaleDateString('en-CA');if(!S.q||S.q.d!=d)S.q={d,p:{},c:[],t:0};return S.q};
+const qp=(k,n=1)=>{const q=dq();q.p[k]=(q.p[k]||0)+n;save()};
+function quests(){const q=dq(),fr=Date.now()-S.free,ready=fr>=144e5;
+v.innerHTML=`<h2 style="margin:0">📜 Daily Quests</h2><p style="color:#9aa">Out of credits? Finish quests, claim free packs and play the mini-game. Quests reset daily — finish all 7 for a +10💰 bonus.</p><div id="qd"></div><h3>🎁 Free Booster</h3><div class="box"><small style="color:#9aa">One free pack every 4 hours</small><button class="btn go" id="fp" ${ready?'':'disabled'}>${ready?'Claim & open':'Ready in '+Math.ceil((144e5-fr)/6e4)+' min'}</button></div><h3>❓ Who's That Pokémon? <small style="color:#9aa">(${q.t}/10 played today · +2💰 each win)</small></h3><div class="box" style="display:block;text-align:center" id="tv"></div>`;
+$('#fp').onclick=freePack;
+QD.forEach(([k,nm,t,r])=>{const p=Math.min(q.p[k]||0,t),done=q.c.includes(k),can=!done&&p>=t,e=document.createElement('div');e.className='box';
+e.innerHTML=`<div><b>${done?'✅ ':''}${nm}</b> <small style="color:#ffcb05">+${r}💰</small><div class="qb"><i style="width:${p/t*100}%"></i></div><small style="color:#9aa">${p}/${t}</small></div>${done?'':`<button class="btn ${can?'go':''}" ${can?'':'disabled'}>Claim</button>`}`;
+if(can)e.querySelector('button').onclick=()=>{q.c.push(k);S.cr+=r;if(q.c.length==QD.length){S.cr+=10;toast('All quests done! +10 bonus 🎉')}else toast('Quest complete! +'+r+'💰');save();quests()};$('#qd').append(e)});
+trivia()}
+function trivia(){const q=dq(),box=$('#tv');if(!box)return;if(q.t>=10){box.innerHTML='<b>Daily limit reached.</b> Come back tomorrow!';return}
+const c=CARDS[Math.random()*CARDS.length|0],o=[c];while(o.length<4){const x=CARDS[Math.random()*CARDS.length|0];if(!o.includes(x))o.push(x)}o.sort(()=>Math.random()-.5);
+box.innerHTML=`<div class="im" style="width:150px;margin:auto"><img id="tq" src="https://images.pokemontcg.io/${c.id.replace('-','/')}.png" style="filter:brightness(0);transition:.6s" onerror="this.outerHTML='?'"></div><div class="o4" id="to"></div>`;
+o.forEach(x=>{const b=document.createElement('button');b.className='btn';b.textContent=x.n;b.onclick=()=>{q.t++;[...$('#to').children].forEach(y=>y.disabled=true);$('#tq').style.filter='none';if(x==c){S.cr+=2;qp('trivia');toast('Correct! +2💰');b.className='btn go'}else{save();toast('Nope — it was '+c.n)}setTimeout(quests,1400)};$('#to').append(b)})}
 /* ---------- P2P market: every peer keeps a full replica (saved in this site's storage), so listings survive people leaving ---------- */
 let MK=JSON.parse(localStorage.tcgvmk||'null')||{L:{},P:{},G:{},xm:[],A:{}};
 const HUB='tcgvirtual-hub-v2';let peer,myId='me',isHub=false,online=false,hubConn,conns=new Map(),svT;
@@ -221,5 +251,6 @@ function p2p(){if(!S)return;online=false;isHub=false;conns=new Map();try{peer&&p
 peer=new Peer(HUB);
 peer.on('open',id=>{isHub=true;online=true;myId=id;peersN=1;claim();peer.on('connection',c=>{c.on('open',()=>{conns.set(c.peer,c);c.send({t:'state',s:MK});bcast({t:'n',n:conns.size+1})});c.on('data',m=>hmsg(m,c.peer));c.on('close',()=>{conns.delete(c.peer);bcast({t:'n',n:conns.size+1})})});rf&&rf()});
 peer.on('error',e=>{if(!S)return;if(e.type=='unavailable-id'){peer.destroy();peer=new Peer();peer.on('open',id=>{myId=id;hubConn=peer.connect(HUB,{reliable:true});hubConn.on('open',()=>{online=true;if(S.av)MK.A[S.name]=S.av;hubConn.send({t:'sync',s:MK});claim();rf&&rf()});hubConn.on('data',cmsg);hubConn.on('close',()=>{online=false;rf&&rf();setTimeout(p2p,1000+Math.random()*4000)})});peer.on('error',()=>setTimeout(p2p,5000))}else setTimeout(p2p,5000)})}
+$('.top .logo').innerHTML=logo(30,'t')+'<span>TCG VIRTUAL</span>';
 const k0=localStorage.tcgvs;USERS[k0]?start(k0):auth('up');
 </script></body></html>
