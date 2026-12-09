@@ -1,24 +1,24 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0c16"><title>TCG VIRTUAL</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230a0c16'/%3E%3Crect x='11' y='5' width='26' height='38' rx='5' fill='%23232948' stroke='%23ffcb05' stroke-width='3'/%3E%3Cpath d='M24 13l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L24 29.5l-6.5 3.4 1.3-7.2-5.3-5.1 7.3-1z' fill='%23ff3d68'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=Lilita+One&display=swap" rel="stylesheet"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230a0c16'/%3E%3Crect x='11' y='5' width='26' height='38' rx='5' fill='%23232948' stroke='%23ffcb05' stroke-width='3'/%3E%3Cpath d='M24 13l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L24 29.5l-6.5 3.4 1.3-7.2-5.3-5.1 7.3-1z' fill='%23ff3d68'/%3E%3C/svg%3E">
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
-:root{--bg:#0a0c16}
-body{margin:0;background:var(--bg);color:#fff;font:15px/1.4 'Segoe UI',system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
-body:before,body:after{content:'';position:fixed;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.35;z-index:-1;animation:drift 18s ease-in-out infinite alternate}
-body:before{background:#4b2cff;top:-25vmax;left:-20vmax}body:after{background:#ff2e6e;bottom:-30vmax;right:-20vmax;animation-delay:-9s}
-@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+:root{--bg:#121022;--ink:#ffe9a8;--paper:#1a1730}
+body{margin:0;background:var(--bg);color:#f4eeff;font:15px/1.5 Rubik,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+h1,h2,h3,.logo span,.pack-title{font-family:'Lilita One',cursive;letter-spacing:.5px;font-weight:400}
+body{background:radial-gradient(900px 420px at 50% -8%,#271f45 0%,transparent 60%),linear-gradient(180deg,#121028,#0a0916 70%);background-attachment:fixed,fixed}
+body:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;background-image:repeating-linear-gradient(0deg,#ffffff09 0 1px,transparent 1px 27px),repeating-linear-gradient(90deg,#ffffff09 0 1px,transparent 1px 27px)}
 .top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:10px 18px;backdrop-filter:blur(14px);background:#0a0c16aa;border-bottom:1px solid #ffffff14}
-.logo{font-weight:900;letter-spacing:3px;background:linear-gradient(90deg,#ffcb05,#ff6ec7);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:20px}
+.logo{font-family:'Lilita One',cursive;letter-spacing:1px;background:linear-gradient(90deg,#ffcb05,#ff6ec7);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:21px;transform:rotate(-1.5deg);display:inline-block}
 .pill{display:inline-block;background:#ffffff14;border:1px solid #ffffff22;border-radius:30px;padding:5px 14px;font-weight:700;font-size:14px}
 .av{display:inline-block;width:22px;height:22px;border-radius:50%;background-size:cover;background-position:center;vertical-align:middle;margin-right:6px;font-style:normal;text-align:center;font-size:12px;line-height:22px;font-weight:800;color:#fff}
 #v{max-width:1000px;margin:auto;padding:18px 16px 110px}
 .in{animation:up .5s cubic-bezier(.2,.8,.2,1) both}@keyframes up{from{opacity:0;transform:translateY(24px)}}
 .tabs{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:2px;padding:6px;border-radius:26px;background:#161a2eee;backdrop-filter:blur(16px);border:1px solid #ffffff1a;z-index:6;box-shadow:0 10px 40px #000a}
 .tabs button{background:none;border:0;color:#9aa;padding:6px 8px;border-radius:20px;cursor:pointer;font-weight:600;font-size:11px;font-family:inherit;transition:.25s}
-.tabs button span{display:block;font-size:19px}.tabs button.on{background:#ffcb05;color:#111;transform:translateY(-3px)}
+.tabs button span{display:block;font-size:19px}.tabs button.on{background:#ffcb05;color:#1a1200;transform:translateY(-4px) rotate(-2deg);box-shadow:0 4px 0 #b8860b}
 .btn{background:#2a3050;color:#fff;border:0;padding:11px 18px;border-radius:12px;cursor:pointer;font-weight:700;font-family:inherit;font-size:15px;transition:.2s}
 .btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.96)}.btn.go{background:linear-gradient(90deg,#ffcb05,#ff9d2e);color:#111}.btn:disabled{opacity:.4;pointer-events:none}
 input,select{background:#1b2040;color:#fff;border:1px solid #ffffff22;border-radius:12px;padding:11px 14px;font-size:15px;width:100%;margin:6px 0;font-family:inherit;outline:0;transition:.2s}input:focus{border-color:#ffcb05}
@@ -36,13 +36,22 @@ input,select{background:#1b2040;color:#fff;border:1px solid #ffffff22;border-rad
 .tR:not(.lock) .im:after,.tL:not(.lock) .im:after,.tM:not(.lock) .im:after{content:'';position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;background:linear-gradient(115deg,transparent 20%,#ff6ec7aa 40%,#6effd8aa 55%,transparent 70%);background-size:250% 250%;animation:holo 3s linear infinite;opacity:.35}
 .tL:not(.lock) .im:after{opacity:.6}.tM:not(.lock) .im:after{opacity:.95}@keyframes holo{from{background-position:120% 0}to{background-position:-120% 0}}
 .packs{display:flex;flex-wrap:wrap;gap:26px;justify-content:center;padding:14px 0}.pt2{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
-.pack{width:150px;height:215px;border-radius:16px;position:relative;overflow:hidden;box-shadow:0 20px 50px #0008;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:26px;letter-spacing:3px;text-shadow:0 3px 8px #0008;cursor:grab;touch-action:none;animation:float 3s ease-in-out infinite;transition:translate .3s}
-.pack small{font-size:11px;letter-spacing:5px}.pack:before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#fffa 50%,transparent 65%);transform:translateX(-100%);animation:shine 3s infinite}
-.pack:after{content:'';position:absolute;top:0;left:0;right:0;height:14px;background:repeating-linear-gradient(90deg,#0004 0 6px,transparent 6px 12px)}
+.pack{width:156px;height:224px;border-radius:10px;position:relative;overflow:hidden;box-shadow:0 18px 36px #0009,inset 0 0 0 1px #ffffff26;cursor:grab;touch-action:none;animation:float 3s ease-in-out infinite;transition:translate .3s}
+.pack svg{position:absolute;inset:0;width:100%;height:100%}
+.pack .stamp{position:absolute;top:9px;left:0;right:0;text-align:center;font-family:'Lilita One',cursive;font-size:9px;letter-spacing:4px;color:#fff9;z-index:2}
+.pack .fold{position:absolute;top:0;right:0;width:0;height:0;border-style:solid;border-width:0 24px 24px 0;border-color:transparent #00000040 transparent transparent;z-index:2}
+.pack .tline{position:absolute;left:0;right:0;top:26px;border-top:2px dashed #ffffff3a;z-index:2}
+.pack .ribbon{position:absolute;left:-8px;right:-8px;bottom:34px;background:#171331;padding:6px 16px;font-family:'Lilita One',cursive;font-size:15px;text-align:center;color:#fff;text-shadow:0 2px 3px #000;clip-path:polygon(0 0,100% 0,100% 62%,92% 100%,8% 100%,0 62%);box-shadow:0 4px 10px #0007;z-index:2}
+.pack .ribbon small{display:block;font-family:Rubik,system-ui;font-size:8px;letter-spacing:2.5px;color:#ffcb05;font-weight:600;margin-top:1px}
+.pack:before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#ffffff40 50%,transparent 60%);transform:translateX(-100%);animation:shine 4.2s infinite;z-index:2}
 @keyframes float{50%{transform:translateY(-12px) rotate(1.5deg)}}@keyframes shine{60%,100%{transform:translateX(100%)}}
 .pack.tear{animation:tear .45s forwards}@keyframes tear{30%{filter:brightness(2)}to{transform:scale(1.7) translateY(-70px);opacity:0;filter:brightness(5)}}
 .hint{font-weight:700;color:#ffcb05;animation:bob 1.4s infinite;text-align:center}@keyframes bob{50%{transform:translateY(-7px)}}.odds{color:#9aa;font-size:12px}
 .box{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:18px;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0;flex-wrap:wrap}
+.bundle{border-radius:6px;position:relative;background:#1c1733;border:1px dashed #ffcb0566}
+.bundle:before,.bundle:after{content:'';position:absolute;width:18px;height:18px;border-radius:50%;background:var(--bg);top:50%;margin-top:-9px}
+.bundle:before{left:-9px}.bundle:after{right:-9px}
+.bico{width:46px;height:52px;flex:none;border-radius:6px;overflow:hidden;background:#2a2350}.bico svg{width:100%;height:100%}
 .xm{position:relative;overflow:hidden;border-radius:20px;padding:22px;background:linear-gradient(135deg,#b3122b,#0f6b3a);border:2px solid #ffd76a;text-align:center;box-shadow:0 0 40px #ffd76a44}
 .xm:before{content:'';position:absolute;inset:-100% 0 0;background-image:radial-gradient(#fff 1.5px,transparent 2px),radial-gradient(#fff 1px,transparent 1.5px);background-size:60px 60px,37px 37px;opacity:.6;animation:snow 8s linear infinite}@keyframes snow{to{transform:translateY(100%)}}
 .xm>*{position:relative}.xm .btn{margin:6px}
@@ -70,13 +79,21 @@ input,select{background:#1b2040;color:#fff;border:1px solid #ffffff22;border-rad
 .big{width:180px;aspect-ratio:5/7;margin:0 auto 12px;transition:transform .1s}
 .st{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}.st div{background:#ffffff0d;border-radius:16px;padding:16px;text-align:center}.st b{display:block;font-size:24px;color:#ffcb05}
 .pb{height:10px;background:#ffffff14;border-radius:9px;overflow:hidden;margin:8px 0 4px}.pb i{display:block;height:100%;background:linear-gradient(90deg,#ffcb05,#ff6ec7);transition:width 1s}
+.ic{width:1em;height:1em;vertical-align:-.15em;display:inline-block;flex:none}
 .pf{width:96px;height:96px;border-radius:50%;background-size:cover;background-position:center;margin:auto;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;cursor:pointer;border:3px solid #ffcb05;transition:.3s}.pf:hover{transform:scale(1.08) rotate(4deg)}
 .chat{background:#ffffff0a;border-radius:16px;padding:12px;margin-top:10px}#cl{max-height:160px;overflow:auto;font-size:13px}
 #toast{position:fixed;top:70px;left:50%;transform:translate(-50%,-30px);opacity:0;background:#ffcb05;color:#111;padding:10px 20px;border-radius:30px;font-weight:700;z-index:40;transition:.35s;pointer-events:none;max-width:90vw;text-align:center}#toast.on{transform:translate(-50%,0);opacity:1}
 .logo{display:flex;align-items:center;gap:8px}.o4{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.o4 .btn{padding:12px 6px;font-size:13px}.qb{height:8px;background:#ffffff14;border-radius:9px;overflow:hidden;margin-top:6px;min-width:140px}.qb i{display:block;height:100%;background:linear-gradient(90deg,#3ddc84,#ffcb05);transition:width .6s}.bk2{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}</style></head><body>
-<div class="top" hidden><div class="logo">TCG VIRTUAL</div><div style="display:flex;align-items:center;gap:10px"><span id="tav"></span><div class="pill">💰 <span id="cr">0</span></div></div></div>
+<div class="top" hidden><div class="logo">TCG VIRTUAL</div><div style="display:flex;align-items:center;gap:10px"><span id="tav"></span><div class="pill"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#ffcb05" stroke="#8a6500" stroke-width="1.4"/><path d="M12 6.5v11M8.8 9c0-1.2 1.3-2 3.2-2s3.2.9 3.2 2-1.4 1.6-3.2 2-3.2.9-3.2 2 1.4 2 3.2 2 3.2-.8 3.2-2" stroke="#8a6500" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg> <span id="cr">0</span></div></div></div>
 <main id="v"></main>
-<div class="tabs" hidden><button data-t="shop"><span>🎴</span>Packs</button><button data-t="col"><span>📚</span>Cards</button><button data-t="mkt"><span>🌍</span>Market</button><button data-t="grade"><span>🏅</span>SPA</button><button data-t="quests"><span>📜</span>Quests</button><button data-t="me"><span>👤</span>Me</button></div>
+<div class="tabs" hidden>
+<button data-t="shop"><span><svg class="ic" viewBox="0 0 24 24"><path d="M4 8.2L12 4l8 4.2v8.6L12 21l-8-4.2z" fill="currentColor" opacity=".16"/><path d="M4 8.2L12 4l8 4.2L12 12.4z" fill="currentColor"/><path d="M4 8.2v8.6L12 21v-8.6z" fill="currentColor" opacity=".55"/><path d="M20 8.2v8.6L12 21v-8.6z" fill="currentColor" opacity=".32"/></svg></span>Packs</button>
+<button data-t="col"><span><svg class="ic" viewBox="0 0 24 24"><path d="M4 5.3c0-.9.7-1.6 1.6-1.6H11v16H5.6C4.7 19.7 4 19 4 18.1z" fill="currentColor" opacity=".5"/><path d="M20 5.3c0-.9-.7-1.6-1.6-1.6H13v16h5.4c.9 0 1.6-.7 1.6-1.6z" fill="currentColor"/></svg></span>Cards</button>
+<button data-t="mkt"><span><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M4 10h16M4 14h16M12 3.8c2.3 2.2 3.5 5.1 3.5 8.2S14.3 18.4 12 20.6c-2.3-2.2-3.5-5.1-3.5-8.2S9.7 6 12 3.8z" stroke="currentColor" stroke-width="1.3" fill="none"/></svg></span>Market</button>
+<button data-t="grade"><span><svg class="ic" viewBox="0 0 24 24"><path d="M9 10.5L6.2 3l2.9 1.2L11 2.3l1 2.1 1-2.1 1.9 1.9L17.8 3 15 10.5" fill="currentColor" opacity=".45"/><circle cx="12" cy="14.3" r="6" fill="currentColor"/><circle cx="12" cy="14.3" r="3" fill="none" stroke="#1a1730" stroke-width="1.1"/></svg></span>SPA</button>
+<button data-t="quests"><span><svg class="ic" viewBox="0 0 24 24"><path d="M7 4h10a2 2 0 0 1 2 2v11.5a2 2 0 0 1-2 2H7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 4a2 2 0 0 0-2 2v11.5a2 2 0 0 0 2 2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9 8.5h6.5M9 12h6.5M9 15.5h4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>Quests</button>
+<button data-t="me"><span><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4" fill="currentColor"/><path d="M4.8 19.6c1-3.8 4-5.7 7.2-5.7s6.2 1.9 7.2 5.7" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg></span>Me</button>
+</div>
 <div id="ov"></div><div id="sh"></div><div id="toast"></div>
 <script>
 const $=s=>document.querySelector(s),v=$('#v');
@@ -84,15 +101,41 @@ const T={E:{n:'Energy',v:1,c:'#7fd1a8'},C:{n:'Common',v:2,c:'#9aa7b5'},U:{n:'Unc
 const qsv=c=>Math.floor(T[c.t].v/5);
 const RAW=`C:base1-44:Bulbasaur,C:base1-45:Caterpie,C:base1-46:Charmander,C:base1-47:Diglett,C:base1-48:Doduo,C:base1-49:Drowzee,C:base1-50:Gastly,C:base1-51:Koffing,C:base1-52:Machop,C:base1-53:Magnemite,C:base1-54:Metapod,C:base1-56:Onix,C:base1-57:Pidgey,C:base1-58:Pikachu,C:base1-59:Poliwag,C:base1-60:Ponyta,C:base1-61:Rattata,C:base1-62:Sandshrew,C:base1-63:Squirtle,C:base1-65:Staryu,C:base1-67:Voltorb,C:base1-68:Vulpix,C:base1-69:Weedle,U:base1-17:Beedrill,U:base1-18:Dragonair,U:base1-19:Dugtrio,U:base1-20:Electabuzz,U:base1-21:Electrode,U:base1-22:Pidgeotto,U:base1-23:Arcanine,U:base1-24:Haunter,R:base1-1:Alakazam,R:base1-3:Chansey,R:base1-5:Clefairy,R:base1-6:Gyarados,R:base1-7:Hitmonchan,R:base1-8:Machamp,R:base1-9:Magneton,R:base1-11:Nidoking,R:base1-12:Ninetales,R:base1-13:Poliwrath,R:base1-14:Raichu,R:base2-1:Clefable,R:base2-3:Flareon,R:base2-4:Jolteon,R:base2-8:Pidgeot,R:base2-10:Scyther,R:base2-11:Snorlax,R:base2-12:Vaporeon,R:base2-16:Wigglytuff,L:base1-2:Blastoise,L:base1-10:Mewtwo,L:base1-15:Venusaur,L:base1-16:Zapdos,M:base1-4:Charizard,M:neo1-9:Lugia,M:base3-8:Mew,E:base1-94:Fighting Energy,E:base1-95:Fire Energy,E:base1-96:Grass Energy,E:base1-97:Lightning Energy,E:base1-98:Psychic Energy,E:base1-99:Water Energy`;
 const CARDS=RAW.split(',').map(s=>{const[t,id,n]=s.split(':');return{t,id,n}}),BY={};CARDS.forEach(c=>BY[c.id]=c);
-const PK={booster:{n:'Booster',c:5,g:'#ffcb05,#ff3d68 55%,#6a2cff',s:[{E:1},{C:1},{C:1},{U:92,R:8},{R:94,L:5.5,M:.5}],o:'1 Energy · 2 Common · 1 Uncommon · 1 Rare+<br>Rare slot: 94% R · 5.5% L · 0.5% M'},
-premium:{n:'Premium',c:25,g:'#6ea8ff,#7b5cff 55%,#2a1a6e',s:[{C:1},{U:1},{U:1},{R:1},{R:80,L:17,M:3}],o:'Guaranteed Rare+<br>Rare slot: 80% R · 17% L · 3% M'},
-elite:{n:'Elite',c:80,g:'#333,#ffcb05 130%',s:[{U:1},{R:1},{R:1},{R:70,L:26,M:4},{L:80,M:20}],o:'Guaranteed Legendary+<br>Last slot: 80% L · 20% M'}};
+const PK={booster:{n:'Booster',c:5,g:'#c97a2b,#7a4a1a',gem:'#ffb04d',t:'#5a2e0a',s:[{E:1},{C:1},{C:1},{U:92,R:8},{R:94,L:5.5,M:.5}],o:'1 Energy · 2 Common · 1 Uncommon · 1 Rare+<br>Rare slot: 94% R · 5.5% L · 0.5% M'},
+premium:{n:'Premium',c:25,g:'#7d94b8,#3b4c6b',gem:'#bfe0ff',t:'#1c2c42',s:[{C:1},{U:1},{U:1},{R:1},{R:80,L:17,M:3}],o:'Guaranteed Rare+<br>Rare slot: 80% R · 17% L · 3% M'},
+elite:{n:'Elite',c:80,g:'#8a6a1f,#4a3608',gem:'#ffe483',t:'#3a2a05',s:[{U:1},{R:1},{R:1},{R:70,L:26,M:4},{L:80,M:20}],o:'Guaranteed Legendary+<br>Last slot: 80% L · 20% M'}};
 const BU={budget:{n:'Budget Bundle',c:20,g:{booster:5}},starter:{n:'Starter Bundle',c:40,g:{booster:10}},trainer:{n:'Trainer Bundle',c:60,g:{booster:5,premium:2}},collector:{n:'Collector Bundle',c:110,g:{booster:10,premium:4}},elite:{n:'Elite Trainer Bundle',c:250,g:{premium:6,elite:2}},champion:{n:'Champion Bundle',c:300,g:{premium:4,elite:3}},vault:{n:'Legend Vault',c:650,g:{elite:10}}};
+const rayPath=(n,cx,cy,ri,ro)=>{let d='';for(let i=0;i<n*2;i++){const a=i*Math.PI/n-Math.PI/2,r=i%2?ro:ri;d+=(i?'L':'M')+(cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)+' '}return d+'Z'};
+const RAYN={booster:7,premium:9,elite:12};
+function packArt(k){const P=PK[k]||PK.booster,n=RAYN[k]||7;
+let s=`<path d="${rayPath(n,78,96,26,100)}" fill="#fff" opacity=".08"/><path d="${rayPath(n,78,96,22,70)}" fill="#fff" opacity=".07"/>`;
+s+=`<polygon points="78,56 104,80 93,118 63,118 52,80" fill="${P.gem}"/>`;
+s+=`<polygon points="78,56 104,80 78,88" fill="#ffffff8a"/><polygon points="78,56 52,80 78,88" fill="#00000026"/><polygon points="104,80 93,118 78,88" fill="#00000030"/><polygon points="52,80 63,118 78,88" fill="#00000018"/>`;
+if(k=='elite'){s+=`<circle cx="78" cy="30" r="4" fill="${P.gem}"/><circle cx="42" cy="48" r="2.6" fill="${P.gem}"/><circle cx="114" cy="48" r="2.6" fill="${P.gem}"/>`}
+return `<svg viewBox="0 0 156 200" preserveAspectRatio="xMidYMid slice">${s}</svg>`}
 const logo=(z,id)=>`<svg viewBox="0 0 48 48" width="${z}" height="${z}"><defs><linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcb05"/><stop offset="1" stop-color="#ff3d68"/></linearGradient></defs><rect x="9" y="4" width="30" height="40" rx="5" fill="#1b2040" stroke="url(#g${id})" stroke-width="3" transform="rotate(-10 24 24)"/><rect x="9" y="4" width="30" height="40" rx="5" fill="#232948" stroke="url(#g${id})" stroke-width="3" transform="rotate(8 24 24)"/><path d="M24 14l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L24 30.5l-6.5 3.4 1.3-7.2-5.3-5.1 7.3-1z" fill="url(#g${id})"/></svg>`;
 const XP=150,WH=[['base1-2',18],['base1-15',18],['base1-16',18],['base1-10',14],['elite',14],['neo1-9',7],['base3-8',6],['base1-4',5]];
 const GC={E:5,C:5,U:8,R:15,L:40,M:100},GN={10:'GEM MINT',9:'MINT',8:'NM-MT',7:'NEAR MINT',6:'EX-MT',5:'EXCELLENT',4:'VG-EX'},gm=g=>g>=10?2:g==9?1.8:g==8?1.5:g==7?1.2:1;
 const own=(s,t)=>CARDS.some(c=>c.t==t&&s.cards[c.id]>0),uq=s=>CARDS.filter(c=>s.cards[c.id]>0).length;
 const ACH=[['First Pack','Open 1 pack',s=>s.packs>=1,5],['Pack Rat','Open 10 packs',s=>s.packs>=10,15],['Pack Master','Open 50 packs',s=>s.packs>=50,60],['Rare Find','Own a Rare',s=>own(s,'R'),10],['Legend','Own a Legendary',s=>own(s,'L'),30],['Mythic!','Own a Mythic',s=>own(s,'M'),100],['Collector','25 unique cards',s=>uq(s)>=25,40],['Master Collector','Every card',s=>uq(s)>=CARDS.length,500],['Merchant','Complete a market sale',s=>s.sold>=1,10],['Appraised','Grade a card with SPA',s=>s.graded>=1,10],['Gem Hunter','Own a grade 10 slab',s=>s.gr.some(x=>x.g==10),50]];
+const ICONS={coin:'<circle cx="12" cy="12" r="9.5" fill="#ffcb05" stroke="#8a6500" stroke-width="1.4"/><path d="M12 6.5v11M8.8 9c0-1.2 1.3-2 3.2-2s3.2.9 3.2 2-1.4 1.6-3.2 2-3.2.9-3.2 2 1.4 2 3.2 2 3.2-.8 3.2-2" stroke="#8a6500" stroke-width="1.2" fill="none" stroke-linecap="round"/>',
+pack:'<path d="M4 8.2L12 4l8 4.2v8.6L12 21l-8-4.2z" fill="currentColor" opacity=".16"/><path d="M4 8.2L12 4l8 4.2L12 12.4z" fill="currentColor"/><path d="M4 8.2v8.6L12 21v-8.6z" fill="currentColor" opacity=".55"/><path d="M20 8.2v8.6L12 21v-8.6z" fill="currentColor" opacity=".32"/>',
+book:'<path d="M4 5.3c0-.9.7-1.6 1.6-1.6H11v16H5.6C4.7 19.7 4 19 4 18.1z" fill="currentColor" opacity=".5"/><path d="M20 5.3c0-.9-.7-1.6-1.6-1.6H13v16h5.4c.9 0 1.6-.7 1.6-1.6z" fill="currentColor"/>',
+globe:'<circle cx="12" cy="12" r="8.2" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M4 10h16M4 14h16M12 3.8c2.3 2.2 3.5 5.1 3.5 8.2S14.3 18.4 12 20.6c-2.3-2.2-3.5-5.1-3.5-8.2S9.7 6 12 3.8z" stroke="currentColor" stroke-width="1.3" fill="none"/>',
+medal:'<path d="M9 10.5L6.2 3l2.9 1.2L11 2.3l1 2.1 1-2.1 1.9 1.9L17.8 3 15 10.5" fill="currentColor" opacity=".45"/><circle cx="12" cy="14.3" r="6" fill="currentColor"/><circle cx="12" cy="14.3" r="3" fill="none" stroke="#1a1730" stroke-width="1.1"/>',
+scroll:'<path d="M7 4h10a2 2 0 0 1 2 2v11.5a2 2 0 0 1-2 2H7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M7 4a2 2 0 0 0-2 2v11.5a2 2 0 0 0 2 2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9 8.5h6.5M9 12h6.5M9 15.5h4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>',
+user:'<circle cx="12" cy="8" r="3.4" fill="currentColor"/><path d="M4.8 19.6c1-3.8 4-5.7 7.2-5.7s6.2 1.9 7.2 5.7" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/>',
+gift:'<rect x="4" y="10.5" width="16" height="9" rx="1" fill="currentColor" opacity=".85"/><rect x="4" y="7.3" width="16" height="3.6" rx=".8" fill="currentColor"/><rect x="11.1" y="7.3" width="1.8" height="12.2" fill="#1a1730" opacity=".5"/><path d="M12 7.3c-.8-2.6-4.3-3.1-4.3-.9s2.2 1.1 4.3.9zm0 0c.8-2.6 4.3-3.1 4.3-.9s-2.2 1.1-4.3.9z" fill="currentColor"/>',
+tree:'<path d="M12 2.5l3.6 5.6h-2.3L16.6 12h-2.7l3.2 4.6H7l3.1-4.6H7.4l3.3-4.4H8.4z" fill="currentColor"/><rect x="10.7" y="16.6" width="2.6" height="2.9" fill="#7a4a2a"/>',
+swap:'<path d="M4.5 8h11.5M16 8l-2.6-2.6M16 8l-2.6 2.6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 16H8M8 16l2.6-2.6M8 16l2.6 2.6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+check:'<circle cx="12" cy="12" r="9.5" fill="#3ddc84"/><path d="M7.8 12.3l2.6 2.6 5.6-6" stroke="#0a2015" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+spark:'<path d="M12 2.5l1.8 6.6 6.7 1.5-6.7 1.5L12 19l-1.8-6.9-6.7-1.5 6.7-1.5z" fill="currentColor"/>',
+box:'<path d="M3.2 8L12 4l8.8 4-8.8 4z" fill="currentColor" opacity=".88"/><path d="M3.2 8v8.3L12 20.5v-8.4z" fill="currentColor" opacity=".55"/><path d="M20.8 8v8.3L12 20.5v-8.4z" fill="currentColor" opacity=".32"/>',
+wheel:'<circle cx="12" cy="12" r="8.6" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M12 3.4v17.2M3.4 12h17.2M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1" opacity=".55"/><circle cx="12" cy="12" r="2" fill="currentColor"/>',
+chat:'<path d="M4 5.3h16v9.6H9.3L5 18.6v-3.7H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
+quiz:'<circle cx="12" cy="12" r="9.3" fill="currentColor" opacity=".14" stroke="currentColor" stroke-width="1.3"/><path d="M9.3 9.6c.2-1.7 1.5-2.4 2.7-2.4 1.4 0 2.6.8 2.6 2.1 0 1.3-1.3 1.7-2 2.5-.4.5-.5.9-.5 1.6" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.05" fill="currentColor"/>'};
+const ic=(n,s=16)=>`<svg class="ic" style="width:${s}px;height:${s}px" viewBox="0 0 24 24">${ICONS[n]||''}</svg>`;
+const COIN=ic('coin');
 let USERS=JSON.parse(localStorage.tcgvu||'{}'),S=null,tab='shop',shown=0,rf=null,dc=null,wrot=0,peersN=1,chat=[];
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e.t);e.t=setTimeout(()=>e.classList.remove('on'),2600)};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -145,13 +188,14 @@ const xDays=()=>{const n=new Date(),t=new Date(n.getFullYear(),11,20);if(n>new D
 function shop(){const fr=Date.now()-S.free,ready=fr>=144e5,tot=Object.values(S.inv).reduce((a,b)=>a+b,0);
 v.innerHTML=`<div class="box" style="border-color:#3ddc84"><div><b>🎁 Free Booster</b><br><small style="color:#9aa">One free pack every 4 hours</small></div><button class="btn go" id="fp" ${ready?'':'disabled'}>${ready?'Claim & open':'Ready in '+Math.ceil((144e5-fr)/6e4)+' min'}</button></div><h2 style="margin:0">Packs</h2><div class="hint">Swipe a pack up to rip it open ↑</div><div class="packs" id="pk"></div><div id="sl"></div><h2>📦 Bundles <small style="color:#9aa;font-size:13px">multiple sealed packs, cheaper than buying one by one</small></h2><div id="bu"></div><h2>🎄 Limited Event</h2><div id="xm"></div>`;
 $('#fp').onclick=freePack;
-for(const k in PK){const P=PK[k],d=document.createElement('div');d.className='pt2';d.innerHTML=`<div class="pack" style="background:linear-gradient(145deg,${P.g})"><div>${P.n.toUpperCase()}</div><small>TCG VIRTUAL</small></div><div class="pill">${P.c} 💰</div><div class="odds">${P.o}</div>`;
+for(const k in PK){const P=PK[k],d=document.createElement('div');d.className='pt2';d.innerHTML=`<div class="pack" style="background:linear-gradient(160deg,${P.g})">${packArt(k)}<div class="stamp">TCG VIRTUAL</div><div class="fold"></div><div class="tline"></div><div class="ribbon">${P.n}<small>PACK</small></div></div><div class="pill">${ic('coin')} ${P.c}</div><div class="odds">${P.o}</div>`;
 const pk=d.firstChild;swipe(pk,()=>{if(!S.inv[k]&&S.cr<P.c)return toast('Not enough credits! Try the Quests tab.');pk.classList.add('tear');setTimeout(()=>{pk.classList.remove('tear');openType(k)},450)});$('#pk').append(d)}
 const sk=Object.keys(S.inv).filter(k=>S.inv[k]>0);$('#sl').innerHTML=sk.length?'<h3>Sealed packs</h3><div class="chips" id="sc"></div>':'';
 if(sk.length){const a=document.createElement('button');a.className='chip on';a.textContent='Open ALL ('+tot+')';a.onclick=openAll;$('#sc').append(a)}
 sk.forEach(k=>{const b=document.createElement('button');b.className='chip';b.textContent=`Open ${PK[k].n} (${S.inv[k]})`;b.onclick=()=>openType(k);$('#sc').append(b)});
 for(const k in BU){const B=BU[k],d=document.createElement('div'),n=Object.values(B.g).reduce((a,b)=>a+b,0),w=Object.entries(B.g).reduce((a,[x,c])=>a+PK[x].c*c,0);d.className='box';
-d.innerHTML=`<div><b>${B.n}</b> <small style="color:#9aa">${n} packs · worth ${w}💰 · save ${w-B.c}💰</small><div class="bk2">${Object.entries(B.g).map(([a,c])=>`<span class="pill" style="border-color:${PK[a].g.split(',')[0]}">${c}× ${PK[a].n}</span>`).join('')}</div></div><div class="row" style="margin:0"><button class="btn" data-o="0">Buy ${B.c}💰</button><button class="btn go" data-o="1">Buy &amp; open</button></div>`;
+d.classList.add('bundle');const lead=Object.keys(B.g)[Object.values(B.g).indexOf(Math.max(...Object.values(B.g)))];
+d.innerHTML=`<div class="bico">${packArt(lead)}</div><div style="flex:1"><b>${B.n}</b> <small style="color:#9aa">${n} packs, worth ${w}💰 — ${w-B.c}💰 cheaper here</small><div class="bk2">${Object.entries(B.g).map(([a,c])=>`<span class="pill" style="border-color:${PK[a].g.split(',')[0]}">${c}× ${PK[a].n}</span>`).join('')}</div></div><div class="row" style="margin:0"><button class="btn" data-o="0">Buy ${B.c}💰</button><button class="btn go" data-o="1">Buy &amp; open</button></div>`;
 d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(S.cr<B.c)return toast('Not enough credits!');S.cr-=B.c;for(const a in B.g)S.inv[a]=(S.inv[a]||0)+B.g[a];save();if(b.dataset.o=='1')openAll();else{toast(n+' sealed packs added!');shop()}});$('#bu').append(d)}
 rf=xbox;xbox()}
 function freePack(){if(Date.now()-S.free<144e5)return toast('Not ready yet');S.free=Date.now();S.inv.booster=(S.inv.booster||0)+1;qp('free');openType('booster')}
